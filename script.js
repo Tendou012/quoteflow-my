@@ -1,5 +1,5 @@
 
-const quotations = [];
+const quotations = JSON.parse(localStorage.getItem("quotations")) || [];
 
 const quoteForm = document.getElementById("quoteForm");
 const quoteList = document.getElementById("quoteList");
@@ -71,7 +71,7 @@ quoteForm.addEventListener("submit", function(event) {
         amount: amount,
         status: "Pending"
     });
-
+    localStorage.setItem("quotations", JSON.stringify(quotations));
     quoteForm.reset();
     updateDashboard();
 });
