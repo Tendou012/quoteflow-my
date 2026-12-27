@@ -1,0 +1,79 @@
+
+const quotations = [];
+
+const quoteForm = document.getElementById("quoteForm");
+const quoteList = document.getElementById("quoteList");
+const emptyMessage = document.getElementById("emptyMessage");
+
+function updateDashboard() {
+    const total = quotations.length;
+
+    const pending = quotations.filter(
+        quote => quote.status === "Pending"
+    ).length;
+
+    const accepted = quotations.filter(
+        quote => quote.status === "Accepted"
+    ).length;
+
+    document.getElementById("totalQuotes").textContent = total;
+    document.getElementById("pendingQuotes").textContent = pending;
+    document.getElementById("acceptedQuotes").textContent = accepted;
+
+    quoteList.innerHTML = "";
+
+    emptyMessage.style.display = total === 0 ? "block" : "none";
+
+    quotations.forEach(quote => {
+        const row = document.createElement("tr");
+
+        const customerCell = document.createElement("td");
+        customerCell.textContent = quote.customer;
+
+        const amountCell = document.createElement("td");
+        amountCell.textContent = quote.amount.toLocaleString(
+            "en-MY",
+            {
+                style: "currency",
+                currency: "MYR"
+            }
+        );
+
+        const statusCell = document.createElement("td");
+        const statusLabel = document.createElement("span");
+
+        statusLabel.className = "status";
+        statusLabel.textContent = quote.status;
+
+        statusCell.appendChild(statusLabel);
+
+        row.appendChild(customerCell);
+        row.appendChild(amountCell);
+        row.appendChild(statusCell);
+
+        quoteList.appendChild(row);
+    });
+}
+
+quoteForm.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    const customer = document.getElementById("customer").value.trim();
+    const amount = Number(document.getElementById("amount").value);
+
+    if (!customer || !Number.isFinite(amount) || amount <= 0) {
+        alert("Please enter a valid customer name and amount.");
+        return;
+    }
+
+    quotations.push({
+        customer: customer,
+        amount: amount,
+        status: "Pending"
+    });
+
+    quoteForm.reset();
+    updateDashboard();
+});
+
+updateDashboard();
