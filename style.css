@@ -188,3 +188,8 @@ footer {
         font-size: 26px;
     }
 }
+.accept-button {
+    margin: 0 0 0 10px;
+    padding: 6px 10px;
+    font-size: 12px;
+}

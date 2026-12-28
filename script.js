@@ -46,7 +46,19 @@ function updateDashboard() {
         statusLabel.textContent = quote.status;
 
         statusCell.appendChild(statusLabel);
+        if (quote.status === "Pending") {
+            const acceptButton = document.createElement("button");
+            acceptButton.textContent = "Accept";
+            acceptButton.className = "accept-button";
 
+            acceptButton.addEventListener("click", function() {
+                quote.status = "Accepted";
+                localStorage.setItem("quotations", JSON.stringify(quotations));
+                updateDashboard();
+            });
+
+            statusCell.appendChild(acceptButton);
+        }
         row.appendChild(customerCell);
         row.appendChild(amountCell);
         row.appendChild(statusCell);
