@@ -59,6 +59,19 @@ function updateDashboard() {
 
             statusCell.appendChild(acceptButton);
         }
+        const deleteButton = document.createElement("button");
+        deleteButton.textContent = "Delete";
+        deleteButton.className = "delete-button";
+
+        deleteButton.addEventListener("click", function() {
+            if (confirm("Delete this quotation?")) {
+                quotations.splice(quotations.indexOf(quote), 1);
+                localStorage.setItem("quotations", JSON.stringify(quotations));
+                updateDashboard();
+            }
+        });
+
+        statusCell.appendChild(deleteButton);
         row.appendChild(customerCell);
         row.appendChild(amountCell);
         row.appendChild(statusCell);
