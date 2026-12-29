@@ -29,7 +29,10 @@ function updateDashboard() {
 
         const customerCell = document.createElement("td");
         customerCell.textContent = quote.customer;
-
+const descriptionText = document.createElement(“div”);
+        descriptionText.textContent = quote.description || “”;
+        descriptionText.className = “muted”;
+        customerCell.appendChild(descriptionText);
         const amountCell = document.createElement("td");
         amountCell.textContent = quote.amount.toLocaleString(
             "en-MY",
@@ -85,7 +88,7 @@ quoteForm.addEventListener("submit", function(event) {
 
     const customer = document.getElementById("customer").value.trim();
     const amount = Number(document.getElementById("amount").value);
-
+    const description = document.getElementById("description").value.trim();
     if (!customer || !Number.isFinite(amount) || amount <= 0) {
         alert("Please enter a valid customer name and amount.");
         return;
@@ -93,6 +96,7 @@ quoteForm.addEventListener("submit", function(event) {
 
     quotations.push({
         customer: customer,
+        description: description,
         amount: amount,
         status: "Pending"
     });
